@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VastuRent | Luxury & Comfort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        
+:root {
+    --gold: #f1c40f;
+    --dark: #121212;
+    --card-bg: #1e1e1e;
+}
+
+body { font-family: 'Poppins', sans-serif; margin: 0; background-color: var(--dark); color: white; scroll-behavior: smooth; }
+
+/* Navbar */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 5%; background: #000; position: sticky; top: 0; z-index: 1000;
+}
+.logo { font-size: 24px; font-weight: bold; color: var(--gold); }
+.nav-links a { color: white; text-decoration: none; margin-left: 20px; font-weight: 500; }
+
+/* Hero */
+.hero {
+    height: 70vh; background: url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1200') center/cover;
+    transition: 0.5s; position: relative;
+}
+.hero-overlay {
+    background: rgba(0,0,0,0.6); height: 100%; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+}
+.hero-btns button {
+    padding: 10px 20px; margin: 5px; cursor: pointer; border: 1px solid var(--gold);
+    background: transparent; color: white; border-radius: 5px;
+}
+.hero-btns button:hover { background: var(--gold); color: black; }
+
+/* Grid & Cards */
+.category-container { padding: 30px; text-align: center; }
+.cat-btn { padding: 8px 20px; margin: 5px; cursor: pointer; background: #333; color: white; border: none; border-radius: 4px; }
+.grid-container {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px; padding: 0 5% 50px;
+}
+.home-card { background: var(--card-bg); border-radius: 10px; overflow: hidden; border: 1px solid #333; }
+.home-card img { width: 100%; height: 200px; object-fit: cover; }
+.card-info { padding: 15px; }
+.price { color: var(--gold); font-size: 20px; font-weight: bold; }
+
+/* Booking Form */
+.booking-section { background: #1a1a1a; padding: 50px 5%; text-align: center; }
+#bookingForm { max-width: 500px; margin: auto; display: flex; flex-direction: column; gap: 15px; }
+#bookingForm input, #bookingForm textarea {
+    padding: 12px; border-radius: 5px; border: 1px solid #444; background: #222; color: white;
+}
+#bookingForm button {
+    background: var(--gold); color: black; padding: 12px; font-weight: bold; border: none; cursor: pointer; border-radius: 5px;
+}
+/* --- FOOTER STYLES --- */
+.main-footer {
+    background-color: #0b0b0b;
+    color: #bbb;
+    padding: 60px 0 20px;
+    border-top: 2px solid #f1c40f; /* Gold Border */
+    margin-top: 50px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 5%;
+    gap: 40px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-logo {
+    color: #f1c40f;
+    margin-bottom: 15px;
+}
+
+.footer-col h3 {
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    position: relative;
+}
+
+.footer-col h3::after {
+    content: '';
+    width: 50px;
+    height: 2px;
+    background: #f1c40f;
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: #bbb;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #f1c40f;
+    padding-left: 5px;
+}
+
+/* Social Icons */
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    background: #222;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: 0.4s;
+    font-size: 1.2rem;
+}
+
+.social-links a:hover {
+    background: #f1c40f;
+    color: #000;
+    transform: translateY(-5px);
+}
+
+/* Copyright Bottom */
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #222;
+    font-size: 0.9rem;
+}
+
+.footer-bottom strong {
+    color: #f1c40f;
+}
+</style>
+    
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo"> Tejas Vastu Rent</div>
+        <div class="nav-links">
+            <a href="#" onclick="showAll()">Home</a>
+            <a href="#categorySection">Categories</a>
+            <a href="#bookingSection">Book Now</a>
+            <a href="#">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="heroBg">
+        <div class="hero-overlay">
+            <h1 id="heroTitle">Find Your Dream Villa</h1>
+            <p id="heroDesc">Explore the best villas in the city at affordable prices.</p>
+            <div class="hero-btns">
+                <button onclick="changeHero(0)">Villa</button>
+                <button onclick="changeHero(1)">Apartment</button>
+                <button onclick="changeHero(2)">Farmhouse</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="category-container" id="categorySection">
+        <button class="cat-btn" onclick="filterByBHK('all')">All</button>
+        <button class="cat-btn" onclick="filterByBHK('1RK')">1RK</button>
+        <button class="cat-btn" onclick="filterByBHK('1BHK')">1BHK</button>
+        <button class="cat-btn" onclick="filterByBHK('2BHK')">2BHK</button>
+        <button class="cat-btn" onclick="filterByBHK('3BHK')">3BHK</button>
+        <button class="cat-btn" onclick="filterByBHK('Villa')">Villa/Palace</button>
+    </div>
+
+    <div class="grid-container" id="propertyGrid">
+        </div>
+
+    <section class="booking-section" id="bookingSection">
+        <h2>Book Your Home</h2>
+        <form id="bookingForm" onsubmit="sendMessage(event)">
+            <input type="text" id="userName" placeholder="Your Name" required>
+            <input type="number" id="userPhone" placeholder="Mobile Number" required>
+            <input type="email" id="userEmail" placeholder="Email ID" required>
+            <textarea id="userMsg" placeholder="Which property are you interested in?" rows="4"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+    <footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <h2 class="footer-logo">VastuRent</h2>
+            <p>तुमच्या स्वप्नातील घर शोधण्यासाठी महाराष्ट्रातील विश्वसनीय प्लॅटफॉर्म. १RK पासून पॅलेसपर्यंत सर्व काही एकाच ठिकाणी.</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#" onclick="showAll()">Home</a></li>
+                <li><a href="#categorySection">Categories</a></li>
+                <li><a href="#bookingSection">Book Now</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contact Us</h3>
+            <p><i class="fa fa-phone"></i> +91 98765 43210</p>
+            <p><i class="fa fa-envelope"></i> contact@vasturent.com</p>
+            <p><i class="fa fa-location-dot"></i> Pune, Maharashtra, India</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Follow Us</h3>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a> <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 <strong>Tejas Ambekar</strong>. All Rights Reserved. | Created with ❤️ for Properties</p>
+    </div>
+</footer>
+
+    <script>
+const homes = [
+    { type: '1RK', category: 'Apartment', price: '₹5,000/mo', rating: 4.2, loc: 'Pune', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQi_NZ7SI4EyumvNO5oeq2IBfBKSDkgJd4fw&s' },
+    { type: '1RK', category: 'Apartment', price: '₹5,000/mo', rating: 4.2, loc: 'Pune', img: 'https://housing-images.n7net.in/01c16c28/2e971f9ad73cddfd629c1609527c2ea3/v0/medium/1_rk_apartment-for-sale-dadar_west-Mumbai-hall.jpg' },
+    { type: '1RK', category: 'Apartment', price: '₹5,000/mo', rating: 4.2, loc: 'Pune', img: 'https://i.pinimg.com/736x/7b/b2/5b/7bb25b6919331c06c23d86c8fd73a1c1.jpg' },
+    { type: '1RK', category: 'Apartment', price: '₹5,000/mo', rating: 4.2, loc: 'Pune', img: 'https://i.pinimg.com/1200x/37/f9/08/37f9088b1ef2dc6860fca5ae94ebe451.jpg' },
+    { type: '1RK', category: 'Apartment', price: '₹5,000/mo', rating: 4.2, loc: 'Pune', img: 'https://i.pinimg.com/1200x/11/23/2a/11232ae4cdbdbe12767aaf581fcf7427.jpg' },
+    { type: '1RK', category: 'Apartment', price: '₹5,000/mo', rating: 4.2, loc: 'Pune', img: 'https://i.pinimg.com/1200x/dd/4f/97/dd4f97a098d837080f81c2056f74b25d.jpg' },
+    { type: '1RK', category: 'Apartment', price: '₹5,000/mo', rating: 4.2, loc: 'Pune', img: 'https://i.pinimg.com/736x/da/22/73/da22730d51dd5a9da920ec8ad479709d.jpg' },
+    { type: '1BHK', category: 'Society', price: '₹12,000/mo', rating: 4.5, loc: 'Mumbai', img: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400' },
+   
+    { type: '1BHK', category: 'Apartment', price: '₹10,500/mo', rating: 4.1, loc: 'Kothrud, Pune', img: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=500' },
+    { type: '1BHK', category: 'Society', price: '₹14,000/mo', rating: 4.3, loc: 'Andheri, Mumbai', img: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=500' },
+    { type: '1BHK', category: 'Building', price: '₹9,000/mo', rating: 4.0, loc: 'Nashik City', img: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=500' },
+    { type: '1BHK', category: 'Apartment', price: '₹11,500/mo', rating: 4.4, loc: 'Hinjewadi, Pune', img: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=500' },
+    { type: '1BHK', category: 'Society', price: '₹13,500/mo', rating: 4.2, loc: 'Vashi, Navi Mumbai', img: 'https://images.unsplash.com/photo-1554995207-c18c203602cb?w=500' },
+    // { type: '1BHK', category: 'Building', price: '₹8,500/mo', rating: 4.5, loc: 'Wakad, Pune', img: 'https://images.unsplash.com/photo-1512918766671-ed6a9960a750?w=500' },
+    { type: '1BHK', category: 'Apartment', price: '₹12,000/mo', rating: 4.6, loc: 'Baner, Pune', img: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=500' },
+     { type: '2BHK', category: 'Apartment', price: '₹22,000/mo', rating: 4.7, loc: 'Bangalore', img: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=400' },
+    { type: '2BHK', category: 'Apartment', price: '₹22,000/mo', rating: 4.7, loc: 'Bangalore, KA', img: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=500' },
+    { type: '2BHK', category: 'Society', price: '₹25,000/mo', rating: 4.8, loc: 'Magarpatta, Pune', img: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=500' },
+    { type: '2BHK', category: 'Apartment', price: '₹28,500/mo', rating: 4.5, loc: 'Powai, Mumbai', img: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=500' },
+    { type: '2BHK', category: 'Society', price: '₹20,000/mo', rating: 4.3, loc: 'Baner, Pune', img: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=500' },
+    { type: '2BHK', category: 'Apartment', price: '₹18,000/mo', rating: 4.2, loc: 'Nashik Road', img: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=500' },
+    // { type: '2BHK', category: 'Luxury Tower', price: '₹35,000/mo', rating: 4.9, loc: 'Whitefield, Bangalore', img: 'https://images.unsplash.com/photo-1512918766671-ed6a9960a750?w=500' },
+    { type: '2BHK', category: 'Flat', price: '₹24,000/mo', rating: 4.6, loc: 'Kothrud, Pune', img: 'https://images.unsplash.com/photo-1554995207-c18c203602cb?w=500' },
+
+    { type: '3BHK', category: 'Villa', price: '₹55,000/mo', rating: 4.9, loc: 'Goa', img: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=400' },
+    //  { type: '3BHK', category: 'Villa', price: '₹55,000/mo', rating: 4.9, loc: 'Anjuna, Goa', img: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=500' },
+    { type: '3BHK', category: 'Palace', price: '₹1,50,000/mo', rating: 5.0, loc: 'Udaipur, RJ', img: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=500' },
+    { type: '3BHK', category: 'Luxury Villa', price: '₹75,000/mo', rating: 4.8, loc: 'Lonavala, MH', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500' },
+    { type: '3BHK', category: 'Villa', price: '₹60,000/mo', rating: 4.7, loc: 'Alibaug, MH', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=500' },
+    { type: '3BHK', category: 'Row House', price: '₹45,000/mo', rating: 4.6, loc: 'Baner, Pune', img: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=500' },
+    // { type: '3BHK', category: 'Independent House', price: '₹40,000/mo', rating: 4.5, loc: 'Nashik, MH', img: 'https://images.unsplash.com/photo-1513584684374-8bdb74a9fe2f?w=500' },
+    // { type: '3BHK', category: 'Villa', price: '₹85,000/mo', rating: 4.9, loc: 'Mahabaleshwar, MH', img: 'https://images.unsplash.com/photo-1512915922686-57c11f9ad6b3?w=500' },
+    { 
+        type: '3BHK', 
+        category: 'Heritage Villa', 
+        price: '₹95,000/mo', 
+        rating: 5.0, 
+        loc: 'Jaipur, RJ', 
+        img: 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=500' 
+    },
+    { 
+        type: '3BHK', 
+        category: 'Mountain Retreat', 
+        price: '₹70,000/mo', 
+        rating: 4.7, 
+        loc: 'Manali, HP', 
+        img: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=500' 
+    },
+
+    { type: '4BHK', category: 'Palace', price: '₹2,00,000/mo', rating: 5.0, loc: 'Udaipur', img: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400' },
+    // { type: 'Godown', category: 'Business', price: '₹40,000/mo', rating: 4.0, loc: 'Thane', img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=400' }
+];
+
+const heroSlides = [
+    { title: "Luxury Villa", desc: "Premium villas with private pool.", img: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1200" },
+    
+    { title: "Smart Apartments", desc: "1BHK & 2BHK in the heart of city.", img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200" },
+    { title: "Green Farmhouse", desc: "Peaceful life away from city noise.", img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200" },
+    
+    
+];
+
+function changeHero(idx) {
+    document.getElementById('heroBg').style.backgroundImage = `url('${heroSlides[idx].img}')`;
+    document.getElementById('heroTitle').innerText = heroSlides[idx].title;
+    document.getElementById('heroDesc').innerText = heroSlides[idx].desc;
+}
+
+function renderCards(data) {
+    const grid = document.getElementById('propertyGrid');
+    grid.innerHTML = data.map(h => `
+        <div class="home-card">
+            <img src="${h.img}" alt="home">
+            <div class="card-info">
+                <h3>${h.type} - ${h.category}</h3>
+                <p class="price">${h.price}</p>
+                <p>⭐ ${h.rating} | 📍 ${h.loc}</p>
+                <button onclick="location.href='#bookingSection'" style="width:100%; padding:8px; background:#444; color:white; border:none; border-radius:5px; cursor:pointer;">Book Now</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function filterByBHK(type) {
+    if(type === 'all') renderCards(homes);
+    else {
+        const filtered = homes.filter(h => h.type.includes(type) || h.category.includes(type));
+        renderCards(filtered);
+    }
+}
+
+function sendMessage(e) {
+    e.preventDefault();
+    const name = document.getElementById('userName').value;
+    const phone = document.getElementById('userPhone').value;
+    const msg = document.getElementById('userMsg').value;
+    
+    alert(`Hello ${name}! \nYour message: "${msg}" has been sent. \nWe will call you on ${phone} soon.`);
+    document.getElementById('bookingForm').reset();
+}
+
+// Initial Load
+renderCards(homes);
+</script>
+</body>
+</html>
